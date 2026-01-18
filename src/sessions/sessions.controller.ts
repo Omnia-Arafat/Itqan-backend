@@ -1,0 +1,37 @@
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
+import { SessionsService } from './sessions.service';
+import { Prisma } from '@prisma/client';
+import { AuthGuard } from '@nestjs/passport';
+
+@Controller('sessions')
+export class SessionsController {
+  constructor(private readonly sessionsService: SessionsService) {}
+
+  @UseGuards(AuthGuard('jwt'))
+  @Post()
+  create(@Body() createSessionDto: Prisma.SessionCreateInput) {
+    return this.sessionsService.create(createSessionDto);
+  }
+
+  @Get()
+  findAll() {
+    return this.sessionsService.findAll();
+  }
+
+  @Get(':id')
+  findOne(@Param('id') id: string) {
+    return this.sessionsService.findOne(id);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() updateSessionDto: Prisma.SessionUpdateInput) {
+    return this.sessionsService.update(id, updateSessionDto);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Delete(':id')
+  remove(@Param('id') id: string) {
+    return this.sessionsService.remove(id);
+  }
+}

@@ -1,0 +1,108 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite" // Using SQLite for local dev ease, switch to PostgreSQL in prod
+  url      = env("DATABASE_URL")
+}
+
+// enum Role {
+//   STUDENT
+//   TEACHER
+//   ADMIN
+// }
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("STUDENT") // Was Role enum
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  academyId String?
+  academy   Academy? @relation(fields: [academyId], references: [id])
+  
+  // Student relations
+  enrollments Enrollment[]
+  progress    Progress[]
+  
+  // Teacher relations
+  teachingHalaqas Halaqa[]
+}
+
+model Academy {
+  id        String   @id @default(uuid())
+  name      String
+  domain    String?  @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users   User[]
+  halaqas Halaqa[]
+}
+
+model Halaqa {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  type        String   @default("GENERAL") // GENERAL or PRIVATE
+  teacherId   String
+  teacher     User     @relation(fields: [teacherId], references: [id])
+  academyId   String
+  academy     Academy  @relation(fields: [academyId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  enrollments Enrollment[]
+  sessions    Session[]
+}
+
+model Enrollment {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  halaqaId  String
+  halaqa    Halaqa   @relation(fields: [halaqaId], references: [id])
+  status    String   @default("ACTIVE")
+  createdAt DateTime @default(now())
+
+  @@unique([userId, halaqaId])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  halaqaId  String
+  halaqa    Halaqa   @relation(fields: [halaqaId], references: [id])
+  date      DateTime
+  status    String   @default("SCHEDULED") // SCHEDULED, LIVE, COMPLETED, CANCELLED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  attendances Attendance[]
+}
+
+model Attendance {
+  id        String   @id @default(uuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id])
+  userId    String // Student ID
+  status    String   @default("PRESENT") // PRESENT, ABSENT, LATE
+  createdAt DateTime @default(now())
+}
+
+model Progress {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  juz       Int
+  page      Int
+  surah     String
+  status    String   // MEMORIZED, REVIEWING, WEAK
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
