@@ -1,98 +1,343 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Itqan Academy Backend
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+## 🌟 Overview
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Itqan Academy Backend is a comprehensive multi-tenant Quran learning management system built with NestJS. The platform enables multiple Islamic academies to operate independently while providing a unified experience for students, teachers, and administrators. It serves as the backbone for managing Quran memorization, live sessions, progress tracking, and academy administration.
 
-## Description
+## 🎯 Core Concept
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+The system operates on a **multi-tenant architecture** where:
+- **Itqan** serves as the main platform hosting multiple academies
+- Each **Academy** can have its own branding, teachers, and students
+- **Users** can have different roles across different academies
+- **Halaqas** (study circles) are the core learning units within each academy
+- **Live Sessions** enable real-time Quran learning through video conferencing
 
-## Project setup
+## 🏗️ System Architecture
 
-```bash
-$ npm install
+### Multi-Tenant Structure
+```
+Itqan Platform
+├── Itqan Academy (Default)
+├── Academy A
+├── Academy B
+└── Academy C
+    ├── Teachers
+    ├── Students
+    ├── Halaqas
+    └── Sessions
 ```
 
-## Compile and run the project
+### User Flow
+1. **Registration**: Users register with role selection (Student/Teacher/Admin)
+2. **Academy Association**: Users can join existing academies or create new ones
+3. **Halaqa Enrollment**: Students join study circles (Halaqas)
+4. **Session Participation**: Attend live or scheduled Quran learning sessions
+5. **Progress Tracking**: Monitor memorization progress across Quran chapters
 
-```bash
-# development
-$ npm run start
+## 👥 User Accounts & Roles
 
-# watch mode
-$ npm run start:dev
+### Student
+- Join multiple academies
+- Enroll in Halaqas
+- Attend live sessions
+- Track memorization progress
+- Submit join requests to teachers/halaqas
 
-# production mode
-$ npm run start:prod
+### Teacher
+- Manage Halaqas (study circles)
+- Conduct live sessions
+- Track student progress
+- Approve/reject join requests
+- Schedule recurring sessions
+
+### Academy Admin
+- Manage academy profile and branding
+- Oversee teachers and students
+- Configure academy settings
+- Monitor academy-wide progress
+
+### Platform Admin (Itqan)
+- Manage all academies
+- System-wide administration
+- User management across platform
+- Analytics and reporting
+
+## 🚀 Core Features
+
+### 📚 Academy Management
+- **Multi-tenant architecture** supporting independent academies
+- **Custom branding** for each academy
+- **Domain-based routing** for academy-specific access
+- **Academy-wide user management**
+
+### 🎓 Learning Management
+- **Halaqa (Study Circle) Management**: Create and manage study groups
+- **Live Sessions**: Real-time video conferencing with Jitsi Meet integration
+- **Session Scheduling**: Recurring and one-time session planning
+- **Attendance Tracking**: Monitor student participation
+
+### 📊 Progress Tracking
+- **Quran Memorization Progress**: Track progress by Juz, Surah, and page
+- **Performance Analytics**: Individual and group progress reports
+- **Milestone Tracking**: Achievement badges and certificates
+- **Weakness Identification**: Areas needing improvement
+
+### 🔐 Authentication & Authorization
+- **JWT-based authentication**
+- **Role-based access control (RBAC)**
+- **Multi-academy role management**
+- **Secure password handling with bcrypt**
+
+### 📱 Join Request System
+- **Flexible join requests**: Students can request to join specific teachers, halaqas, or any available teacher
+- **Request management**: Teachers and admins can approve/reject/reassign requests
+- **Automated matching**: System can suggest optimal teacher-student pairings
+
+## 🛠️ Technology Stack
+
+### Backend Framework
+- **NestJS**: Progressive Node.js framework for scalable server-side applications
+- **TypeScript**: Type-safe JavaScript for better development experience
+- **Express**: Fast, unopinionated web framework for Node.js
+
+### Database & ORM
+- **Prisma**: Next-generation ORM for type-safe database access
+- **SQLite**: Development database (easily switchable to PostgreSQL for production)
+- **Database Migrations**: Version-controlled schema changes
+
+### Authentication & Security
+- **Passport.js**: Authentication middleware
+- **JWT (JSON Web Tokens)**: Stateless authentication
+- **bcrypt**: Password hashing and salting
+- **Class Validator**: Input validation and sanitization
+
+### API & Integration
+- **RESTful APIs**: Standard HTTP methods for resource management
+- **Axios**: HTTP client for external API integration
+- **Quran API Integration**: External service for Quran text and audio
+
+### Testing & Quality
+- **Jest**: JavaScript testing framework
+- **Supertest**: HTTP assertion library for API testing
+- **ESLint**: Code linting and style enforcement
+- **Prettier**: Code formatting
+
+## 📁 Project Structure
+
+```
+src/
+├── academies/          # Academy management module
+├── auth/              # Authentication and authorization
+├── enrollments/       # Student-Halaqa enrollment management
+├── halaqas/          # Study circle management
+├── join-requests/    # Join request system
+├── progress/         # Progress tracking and analytics
+├── quran/           # Quran content and API integration
+├── sessions/        # Live session management
+├── users/           # User management and profiles
+├── app.module.ts    # Main application module
+├── main.ts         # Application entry point
+└── prisma.service.ts # Database service
 ```
 
-## Run tests
+## 🗄️ Database Schema
 
+### Core Entities
+- **User**: Platform users with roles and academy associations
+- **Academy**: Independent educational institutions
+- **Halaqa**: Study circles within academies
+- **Enrollment**: Student-Halaqa relationships
+- **Session**: Live or scheduled learning sessions
+- **Progress**: Quran memorization tracking
+- **JoinRequest**: Student requests to join teachers/halaqas
+
+### Key Relationships
+- Users belong to Academies (many-to-many through roles)
+- Teachers manage Halaqas within their Academy
+- Students enroll in Halaqas
+- Sessions belong to Halaqas
+- Progress tracks individual student advancement
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- SQLite (for development)
+
+### Installation
+
+1. **Clone the repository**
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+git clone <repository-url>
+cd Itqan-backend
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+2. **Install dependencies**
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+3. **Environment setup**
+```bash
+cp .env.example .env
+# Edit .env with your configuration
+```
 
-## Resources
+4. **Database setup**
+```bash
+# Generate Prisma client
+npx prisma generate
 
-Check out a few resources that may come in handy when working with NestJS:
+# Run migrations
+npx prisma migrate dev
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+# Seed database (optional)
+npx prisma db seed
+```
 
-## Support
+5. **Start development server**
+```bash
+npm run start:dev
+```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+The server will start on `http://localhost:3000`
 
-## Stay in touch
+### Environment Variables
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```env
+DATABASE_URL="file:./dev.db"
+JWT_SECRET="your-jwt-secret-key"
+JWT_EXPIRES_IN="7d"
+QURAN_API_URL="https://api.quran.com"
+```
 
-## License
+## 📚 API Documentation
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Authentication Endpoints
+- `POST /auth/register` - User registration
+- `POST /auth/login` - User login
+- `GET /auth/profile` - Get user profile
+
+### Academy Management
+- `GET /academies` - List all academies
+- `POST /academies` - Create new academy
+- `PUT /academies/:id` - Update academy
+- `DELETE /academies/:id` - Delete academy
+
+### Halaqa Management
+- `GET /halaqas` - List halaqas
+- `POST /halaqas` - Create halaqa
+- `PUT /halaqas/:id` - Update halaqa
+- `DELETE /halaqas/:id` - Delete halaqa
+
+### Session Management
+- `GET /sessions` - List sessions
+- `POST /sessions` - Create session
+- `PUT /sessions/:id/start` - Start live session
+- `PUT /sessions/:id/end` - End session
+
+### Progress Tracking
+- `GET /progress/:userId` - Get user progress
+- `POST /progress` - Update progress
+- `GET /progress/analytics` - Progress analytics
+
+## 🧪 Testing
+
+### Run Tests
+```bash
+# Unit tests
+npm run test
+
+# E2E tests
+npm run test:e2e
+
+# Test coverage
+npm run test:cov
+
+# Watch mode
+npm run test:watch
+```
+
+### Test Structure
+- **Unit Tests**: Individual component testing
+- **Integration Tests**: API endpoint testing
+- **E2E Tests**: Full application flow testing
+
+## 🚀 Deployment
+
+### Production Build
+```bash
+npm run build
+npm run start:prod
+```
+
+### Docker Deployment
+```bash
+# Build image
+docker build -t itqan-backend .
+
+# Run container
+docker run -p 3000:3000 itqan-backend
+```
+
+### Environment Configuration
+- Switch to PostgreSQL for production
+- Configure proper JWT secrets
+- Set up SSL certificates
+- Configure CORS for frontend domain
+
+## 🔧 Development
+
+### Code Style
+- ESLint configuration for code quality
+- Prettier for consistent formatting
+- TypeScript for type safety
+- Conventional commit messages
+
+### Database Management
+```bash
+# Create migration
+npx prisma migrate dev --name migration-name
+
+# Reset database
+npx prisma migrate reset
+
+# View database
+npx prisma studio
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit changes (`git commit -m 'Add amazing feature'`)
+4. Push to branch (`git push origin feature/amazing-feature`)
+5. Open Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## 🆘 Support
+
+For support and questions:
+- Create an issue in the repository
+- Contact the development team
+- Check the documentation wiki
+
+## 🔮 Roadmap
+
+### Upcoming Features
+- **Advanced Analytics**: Detailed progress reports and insights
+- **Mobile API**: Enhanced mobile app support
+- **Notification System**: Real-time notifications for sessions and progress
+- **Gamification**: Achievement system and leaderboards
+- **Multi-language Support**: Arabic and English interface
+- **Advanced Scheduling**: Complex recurring session patterns
+- **Integration APIs**: Third-party academy system integration
+
+---
+
+**Built with ❤️ for the Islamic education community**
