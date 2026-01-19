@@ -71,6 +71,29 @@ async function main() {
             name: 'Ali Student',
             password: hashedPassword,
             role: 'STUDENT',
+            academyId: academy.id,
+        },
+    });
+    const student2 = await prisma.user.upsert({
+        where: { email: 'ahmed@itqan.com' },
+        update: {},
+        create: {
+            email: 'ahmed@itqan.com',
+            name: 'Ahmed Mohamed',
+            password: hashedPassword,
+            role: 'STUDENT',
+            academyId: academy.id,
+        },
+    });
+    const student3 = await prisma.user.upsert({
+        where: { email: 'omar@itqan.com' },
+        update: {},
+        create: {
+            email: 'omar@itqan.com',
+            name: 'Omar Ali',
+            password: hashedPassword,
+            role: 'STUDENT',
+            academyId: academy.id,
         },
     });
     const halaqa1 = await prisma.halaqa.create({
@@ -116,18 +139,55 @@ async function main() {
             status: 'ACTIVE',
         },
     });
+    await prisma.enrollment.create({
+        data: {
+            userId: student2.id,
+            halaqaId: halaqa1.id,
+            status: 'ACTIVE',
+        },
+    });
+    await prisma.enrollment.create({
+        data: {
+            userId: student3.id,
+            halaqaId: halaqa2.id,
+            status: 'ACTIVE',
+        },
+    });
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const session1 = await prisma.session.create({
         data: {
             halaqaId: halaqa1.id,
-            date: new Date(Date.now() + 86400000),
+            date: new Date(today.getTime() + 14 * 60 * 60 * 1000),
+            status: 'SCHEDULED',
+        },
+    });
+    const session2 = await prisma.session.create({
+        data: {
+            halaqaId: halaqa2.id,
+            date: new Date(today.getTime() + 16 * 60 * 60 * 1000),
             status: 'SCHEDULED',
         },
     });
     await prisma.session.create({
         data: {
-            halaqaId: halaqa2.id,
-            date: new Date(Date.now() + 172800000),
+            halaqaId: halaqa3.id,
+            date: new Date(today.getTime() + 86400000 + 10 * 60 * 60 * 1000),
             status: 'SCHEDULED',
+        },
+    });
+    await prisma.session.create({
+        data: {
+            halaqaId: halaqa4.id,
+            date: new Date(today.getTime() + 172800000 + 15 * 60 * 60 * 1000),
+            status: 'SCHEDULED',
+        },
+    });
+    await prisma.session.create({
+        data: {
+            halaqaId: halaqa1.id,
+            date: new Date(today.getTime() - 86400000),
+            status: 'COMPLETED',
         },
     });
     await prisma.progress.create({
@@ -142,19 +202,41 @@ async function main() {
     });
     await prisma.progress.create({
         data: {
-            userId: student.id,
+            userId: student2.id,
             juz: 30,
             page: 582,
-            surah: 'An-Nas',
+            surah: 'Al-Mulk',
             status: 'MEMORIZED',
             notes: 'Perfect with Tajweed',
         },
     });
+    await prisma.progress.create({
+        data: {
+            userId: student3.id,
+            juz: 29,
+            page: 550,
+            surah: 'Al-Qalam',
+            status: 'REVIEWING',
+            notes: 'Needs more practice with Tajweed',
+        },
+    });
+    await prisma.joinRequest.create({
+        data: {
+            studentId: student3.id,
+            teacherId: teacher.id,
+            halaqaId: halaqa3.id,
+            type: 'SPECIFIC_HALAQA',
+            message: 'I would like to improve my Tajweed skills',
+            status: 'PENDING',
+        },
+    });
     console.log('✅ Seed data created successfully!');
-    console.log('👤 Users:', { admin: admin.email, teacher: teacher.email, student: student.email });
+    console.log('👤 Users:', { admin: admin.email, teacher: teacher.email, students: [student.email, student2.email, student3.email] });
     console.log('🏫 Academy:', academy.name);
     console.log('📚 Halaqas:', [halaqa1.title, halaqa2.title, halaqa3.title, halaqa4.title]);
-    console.log('📅 Sessions:', session1.id);
+    console.log('📅 Sessions: 5 sessions created (2 today, 3 upcoming)');
+    console.log('📊 Progress: 3 progress records');
+    console.log('📝 Join Requests: 1 pending request');
     console.log('\n🔑 Login credentials: password123 for all users');
 }
 main()
