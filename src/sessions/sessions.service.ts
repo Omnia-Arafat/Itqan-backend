@@ -37,4 +37,37 @@ export class SessionsService {
       where: { id },
     });
   }
+
+  async getAttendance(sessionId: string) {
+    return this.prisma.attendance.findMany({
+      where: { sessionId },
+    });
+  }
+
+  async markAttendance(sessionId: string, userId: string, status: string) {
+    // Check if attendance already exists
+    const existing = await this.prisma.attendance.findFirst({
+      where: {
+        sessionId,
+        userId,
+      },
+    });
+
+    if (existing) {
+      // Update existing attendance
+      return this.prisma.attendance.update({
+        where: { id: existing.id },
+        data: { status },
+      });
+    }
+
+    // Create new attendance record
+    return this.prisma.attendance.create({
+      data: {
+        sessionId,
+        userId,
+        status,
+      },
+    });
+  }
 }

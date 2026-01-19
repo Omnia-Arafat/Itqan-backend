@@ -4,6 +4,16 @@ export declare class UsersService {
     private prisma;
     constructor(prisma: PrismaService);
     findOne(email: string): Promise<User | null>;
-    findAll(): Promise<User[]>;
+    findById(id: string): Promise<User | null>;
+    findAll(role?: string): Promise<User[]>;
     create(data: Prisma.UserCreateInput): Promise<User>;
+    update(id: string, data: Prisma.UserUpdateInput): Promise<User>;
+    delete(id: string): Promise<User>;
+    assignToHalaqa(studentId: string, halaqaId: string): Promise<{
+        id: string;
+        userId: string;
+        halaqaId: string;
+        status: string;
+        createdAt: Date;
+    }>;
 }

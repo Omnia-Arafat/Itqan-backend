@@ -27,11 +27,13 @@ model User {
   academy   Academy? @relation(fields: [academyId], references: [id])
   
   // Student relations
-  enrollments Enrollment[]
-  progress    Progress[]
+  enrollments  Enrollment[]
+  progress     Progress[]
+  joinRequests JoinRequest[] @relation("StudentRequests")
   
   // Teacher relations
-  teachingHalaqas Halaqa[]
+  teachingHalaqas      Halaqa[]
+  receivedJoinRequests JoinRequest[] @relation("TeacherRequests")
 }
 
 model Academy {
@@ -57,8 +59,9 @@ model Halaqa {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  enrollments Enrollment[]
-  sessions    Session[]
+  enrollments  Enrollment[]
+  sessions     Session[]
+  joinRequests JoinRequest[]
 }
 
 model Enrollment {
@@ -103,6 +106,22 @@ model Progress {
   surah     String
   status    String   // MEMORIZED, REVIEWING, WEAK
   notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model JoinRequest {
+  id        String   @id @default(uuid())
+  studentId String
+  student   User     @relation("StudentRequests", fields: [studentId], references: [id])
+  teacherId String?
+  teacher   User?    @relation("TeacherRequests", fields: [teacherId], references: [id])
+  halaqaId  String?
+  halaqa    Halaqa?  @relation(fields: [halaqaId], references: [id])
+  status    String   @default("PENDING") // PENDING, APPROVED, REJECTED, REASSIGNED
+  message   String?  // Student's message with the request
+  response  String?  // Teacher/Admin response (reason for rejection, etc.)
+  type      String   // SPECIFIC_TEACHER, SPECIFIC_HALAQA, ANY_TEACHER
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }

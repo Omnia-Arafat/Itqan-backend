@@ -56,8 +56,30 @@ let UsersService = class UsersService {
             where: { email },
         });
     }
-    async findAll() {
-        return this.prisma.user.findMany();
+    async findById(id) {
+        return this.prisma.user.findUnique({
+            where: { id },
+            include: {
+                academy: true,
+                enrollments: { include: { halaqa: true } },
+                teachingHalaqas: true
+            }
+        });
+    }
+    async findAll(role) {
+        const where = {};
+        if (role) {
+            where.role = role;
+        }
+        return this.prisma.user.findMany({
+            where,
+            include: {
+                academy: true,
+                enrollments: { include: { halaqa: true } },
+                teachingHalaqas: true
+            },
+            orderBy: { createdAt: 'desc' }
+        });
     }
     async create(data) {
         const hashedPassword = await bcrypt.hash(data.password, 10);
@@ -66,6 +88,25 @@ let UsersService = class UsersService {
                 ...data,
                 password: hashedPassword,
             },
+        });
+    }
+    async update(id, data) {
+        return this.prisma.user.update({
+            where: { id },
+            data,
+        });
+    }
+    async delete(id) {
+        return this.prisma.user.delete({
+            where: { id },
+        });
+    }
+    async assignToHalaqa(studentId, halaqaId) {
+        return this.prisma.enrollment.create({
+            data: {
+                userId: studentId,
+                halaqaId: halaqaId
+            }
         });
     }
 };

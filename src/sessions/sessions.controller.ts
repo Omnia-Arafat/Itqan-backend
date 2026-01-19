@@ -34,4 +34,18 @@ export class SessionsController {
   remove(@Param('id') id: string) {
     return this.sessionsService.remove(id);
   }
+
+  @Get(':id/attendance')
+  getAttendance(@Param('id') id: string) {
+    return this.sessionsService.getAttendance(id);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Post(':id/attendance')
+  markAttendance(
+    @Param('id') id: string,
+    @Body() body: { userId: string; status: string },
+  ) {
+    return this.sessionsService.markAttendance(id, body.userId, body.status);
+  }
 }

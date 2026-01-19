@@ -13,8 +13,32 @@ export class UsersService {
     });
   }
 
-  async findAll(): Promise<User[]> {
-    return this.prisma.user.findMany();
+  async findById(id: string): Promise<User | null> {
+    return this.prisma.user.findUnique({
+      where: { id },
+      include: {
+        academy: true,
+        enrollments: { include: { halaqa: true } },
+        teachingHalaqas: true
+      }
+    });
+  }
+
+  async findAll(role?: string): Promise<User[]> {
+    const where: any = {};
+    if (role) {
+      where.role = role;
+    }
+    
+    return this.prisma.user.findMany({
+      where,
+      include: {
+        academy: true,
+        enrollments: { include: { halaqa: true } },
+        teachingHalaqas: true
+      },
+      orderBy: { createdAt: 'desc' }
+    });
   }
 
   async create(data: Prisma.UserCreateInput): Promise<User> {
@@ -24,6 +48,29 @@ export class UsersService {
         ...data,
         password: hashedPassword,
       },
+    });
+  }
+
+  async update(id: string, data: Prisma.UserUpdateInput): Promise<User> {
+    return this.prisma.user.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: string): Promise<User> {
+    return this.prisma.user.delete({
+      where: { id },
+    });
+  }
+
+  // Admin action: Assign student to halaqa
+  async assignToHalaqa(studentId: string, halaqaId: string) {
+    return this.prisma.enrollment.create({
+      data: {
+        userId: studentId,
+        halaqaId: halaqaId
+      }
     });
   }
 }

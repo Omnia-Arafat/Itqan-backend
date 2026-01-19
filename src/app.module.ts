@@ -9,9 +9,10 @@ import { SessionsModule } from './sessions/sessions.module';
 import { ProgressModule } from './progress/progress.module';
 import { EnrollmentsModule } from './enrollments/enrollments.module';
 import { QuranModule } from './quran/quran.module';
+import { JoinRequestsModule } from './join-requests/join-requests.module';
 
 @Module({
-  imports: [AuthModule, UsersModule, AcademiesModule, HalaqasModule, SessionsModule, ProgressModule, EnrollmentsModule, QuranModule],
+  imports: [AuthModule, UsersModule, AcademiesModule, HalaqasModule, SessionsModule, ProgressModule, EnrollmentsModule, QuranModule, JoinRequestsModule],
   controllers: [AppController],
   providers: [AppService],
 })
