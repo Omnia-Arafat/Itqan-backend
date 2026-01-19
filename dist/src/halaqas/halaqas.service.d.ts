@@ -5,7 +5,7 @@ import { UpdateHalaqaDto } from './dto/update-halaqa.dto';
 export declare class HalaqasService {
     private prisma;
     constructor(prisma: PrismaService);
-    create(createHalaqaDto: CreateHalaqaDto): import("@prisma/client").Prisma.Prisma__HalaqaClient<{
+    create(createHalaqaDto: CreateHalaqaDto): Promise<{
         id: string;
         title: string;
         description: string | null;
@@ -14,7 +14,7 @@ export declare class HalaqasService {
         academyId: string;
         createdAt: Date;
         updatedAt: Date;
-    }, never, import("@prisma/client/runtime/library").DefaultArgs>;
+    }>;
     findAll(search?: string, teacherId?: string, academyId?: string): Promise<Halaqa[]>;
     findOne(id: string): Promise<Halaqa | null>;
     update(id: string, updateHalaqaDto: UpdateHalaqaDto): Promise<Halaqa>;

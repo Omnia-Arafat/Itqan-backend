@@ -8,20 +8,30 @@ import { UpdateHalaqaDto } from './dto/update-halaqa.dto';
 export class HalaqasService {
   constructor(private prisma: PrismaService) {}
 
-  create(createHalaqaDto: CreateHalaqaDto) {
-    return this.prisma.halaqa.create({
-      data: {
-        title: createHalaqaDto.title,
-        description: createHalaqaDto.description,
-        type: createHalaqaDto.type,
-        teacher: {
-          connect: { id: createHalaqaDto.teacherId }
-        },
-        academy: {
-          connect: { id: createHalaqaDto.academyId }
+  async create(createHalaqaDto: CreateHalaqaDto) {
+    try {
+      console.log('Creating halaqa with data:', createHalaqaDto);
+      
+      const result = await this.prisma.halaqa.create({
+        data: {
+          title: createHalaqaDto.title,
+          description: createHalaqaDto.description,
+          type: createHalaqaDto.type,
+          teacher: {
+            connect: { id: createHalaqaDto.teacherId }
+          },
+          academy: {
+            connect: { id: createHalaqaDto.academyId }
+          }
         }
-      }
-    });
+      });
+      
+      console.log('Halaqa created successfully:', result);
+      return result;
+    } catch (error) {
+      console.error('Error creating halaqa:', error);
+      throw error;
+    }
   }
 
   async findAll(search?: string, teacherId?: string, academyId?: string): Promise<Halaqa[]> {

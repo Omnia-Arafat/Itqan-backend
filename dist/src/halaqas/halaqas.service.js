@@ -17,20 +17,29 @@ let HalaqasService = class HalaqasService {
     constructor(prisma) {
         this.prisma = prisma;
     }
-    create(createHalaqaDto) {
-        return this.prisma.halaqa.create({
-            data: {
-                title: createHalaqaDto.title,
-                description: createHalaqaDto.description,
-                type: createHalaqaDto.type,
-                teacher: {
-                    connect: { id: createHalaqaDto.teacherId }
-                },
-                academy: {
-                    connect: { id: createHalaqaDto.academyId }
+    async create(createHalaqaDto) {
+        try {
+            console.log('Creating halaqa with data:', createHalaqaDto);
+            const result = await this.prisma.halaqa.create({
+                data: {
+                    title: createHalaqaDto.title,
+                    description: createHalaqaDto.description,
+                    type: createHalaqaDto.type,
+                    teacher: {
+                        connect: { id: createHalaqaDto.teacherId }
+                    },
+                    academy: {
+                        connect: { id: createHalaqaDto.academyId }
+                    }
                 }
-            }
-        });
+            });
+            console.log('Halaqa created successfully:', result);
+            return result;
+        }
+        catch (error) {
+            console.error('Error creating halaqa:', error);
+            throw error;
+        }
     }
     async findAll(search, teacherId, academyId) {
         const where = {};
