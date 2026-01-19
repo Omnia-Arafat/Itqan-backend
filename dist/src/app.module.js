@@ -18,12 +18,13 @@ const sessions_module_1 = require("./sessions/sessions.module");
 const progress_module_1 = require("./progress/progress.module");
 const enrollments_module_1 = require("./enrollments/enrollments.module");
 const quran_module_1 = require("./quran/quran.module");
+const join_requests_module_1 = require("./join-requests/join-requests.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [auth_module_1.AuthModule, users_module_1.UsersModule, academies_module_1.AcademiesModule, halaqas_module_1.HalaqasModule, sessions_module_1.SessionsModule, progress_module_1.ProgressModule, enrollments_module_1.EnrollmentsModule, quran_module_1.QuranModule],
+        imports: [auth_module_1.AuthModule, users_module_1.UsersModule, academies_module_1.AcademiesModule, halaqas_module_1.HalaqasModule, sessions_module_1.SessionsModule, progress_module_1.ProgressModule, enrollments_module_1.EnrollmentsModule, quran_module_1.QuranModule, join_requests_module_1.JoinRequestsModule],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })
