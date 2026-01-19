@@ -37,6 +37,12 @@ let SessionsController = class SessionsController {
     remove(id) {
         return this.sessionsService.remove(id);
     }
+    getAttendance(id) {
+        return this.sessionsService.getAttendance(id);
+    }
+    markAttendance(id, body) {
+        return this.sessionsService.markAttendance(id, body.userId, body.status);
+    }
 };
 exports.SessionsController = SessionsController;
 __decorate([
@@ -77,6 +83,22 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], SessionsController.prototype, "remove", null);
+__decorate([
+    (0, common_1.Get)(':id/attendance'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], SessionsController.prototype, "getAttendance", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)(':id/attendance'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", void 0)
+], SessionsController.prototype, "markAttendance", null);
 exports.SessionsController = SessionsController = __decorate([
     (0, common_1.Controller)('sessions'),
     __metadata("design:paramtypes", [sessions_service_1.SessionsService])

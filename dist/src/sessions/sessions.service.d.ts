@@ -8,4 +8,18 @@ export declare class SessionsService {
     findOne(id: string): Promise<Session | null>;
     update(id: string, data: Prisma.SessionUpdateInput): Promise<Session>;
     remove(id: string): Promise<Session>;
+    getAttendance(sessionId: string): Promise<{
+        id: string;
+        sessionId: string;
+        userId: string;
+        status: string;
+        createdAt: Date;
+    }[]>;
+    markAttendance(sessionId: string, userId: string, status: string): Promise<{
+        id: string;
+        sessionId: string;
+        userId: string;
+        status: string;
+        createdAt: Date;
+    }>;
 }

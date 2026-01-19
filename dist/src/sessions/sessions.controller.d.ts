@@ -43,4 +43,21 @@ export declare class SessionsController {
         createdAt: Date;
         updatedAt: Date;
     }>;
+    getAttendance(id: string): Promise<{
+        id: string;
+        sessionId: string;
+        userId: string;
+        status: string;
+        createdAt: Date;
+    }[]>;
+    markAttendance(id: string, body: {
+        userId: string;
+        status: string;
+    }): Promise<{
+        id: string;
+        sessionId: string;
+        userId: string;
+        status: string;
+        createdAt: Date;
+    }>;
 }

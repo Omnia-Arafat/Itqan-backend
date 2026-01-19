@@ -44,6 +44,32 @@ let SessionsService = class SessionsService {
             where: { id },
         });
     }
+    async getAttendance(sessionId) {
+        return this.prisma.attendance.findMany({
+            where: { sessionId },
+        });
+    }
+    async markAttendance(sessionId, userId, status) {
+        const existing = await this.prisma.attendance.findFirst({
+            where: {
+                sessionId,
+                userId,
+            },
+        });
+        if (existing) {
+            return this.prisma.attendance.update({
+                where: { id: existing.id },
+                data: { status },
+            });
+        }
+        return this.prisma.attendance.create({
+            data: {
+                sessionId,
+                userId,
+                status,
+            },
+        });
+    }
 };
 exports.SessionsService = SessionsService;
 exports.SessionsService = SessionsService = __decorate([
