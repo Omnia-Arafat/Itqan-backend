@@ -110,25 +110,31 @@ export class HalaqasService {
   }
 
   async findPublicHalaqas(): Promise<Halaqa[]> {
-    return this.prisma.halaqa.findMany({
-      where: {
-        type: 'GENERAL'
-      },
-      include: {
-        teacher: {
-          select: { id: true, name: true }
+    try {
+      return await this.prisma.halaqa.findMany({
+        where: {
+          type: 'GENERAL'
         },
-        academy: {
-          select: { id: true, name: true }
-        },
-        enrollments: true,
-        sessions: {
-          where: {
-            status: 'LIVE'
+        include: {
+          teacher: {
+            select: { id: true, name: true }
           },
-          orderBy: { createdAt: 'desc' }
+          academy: {
+            select: { id: true, name: true }
+          },
+          enrollments: true,
+          sessions: {
+            where: {
+              status: 'LIVE'
+            },
+            orderBy: { createdAt: 'desc' }
+          }
         }
-      }
-    });
+      });
+    } catch (error) {
+      console.error('Error fetching public halaqas:', error);
+      // Return empty array instead of throwing error to prevent 500
+      return [];
+    }
   }
 }

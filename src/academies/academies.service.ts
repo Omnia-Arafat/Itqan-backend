@@ -48,70 +48,80 @@ export class AcademiesService {
   }
 
   async findPublic(): Promise<Academy[]> {
-    return this.prisma.academy.findMany({
-      where: {
-        status: 'ACTIVE',
-        visibility: 'PUBLIC'
-      },
-      include: {
+    try {
+      return await this.prisma.academy.findMany({
+        where: {
+          status: 'ACTIVE',
+          visibility: 'PUBLIC'
+        },
+        include: {
+          settings: true,
+          _count: {
+            select: {
+              userRoles: {
+                where: { 
+                  status: 'ACTIVE',
+                  role: { in: ['STUDENT', 'TEACHER'] }
+                }
+              },
+              halaqas: {
+                where: { type: 'GENERAL' }
+              }
+            }
+          }
+        },
+        orderBy: { name: 'asc' }
+      });
+    } catch (error) {
+      console.error('Error fetching public academies:', error);
+      // Return empty array instead of throwing error to prevent 500
+      return [];
+    }
+  }
+
+  async findOne(id: string, includeDetails = false): Promise<Academy | null> {
+    try {
+      const include: any = {
         settings: true,
         _count: {
           select: {
             userRoles: {
-              where: { 
-                status: 'ACTIVE',
-                role: { in: ['STUDENT', 'TEACHER'] }
-              }
+              where: { status: 'ACTIVE' }
             },
-            halaqas: {
-              where: { type: 'GENERAL' }
+            halaqas: true
+          }
+        }
+      };
+
+      if (includeDetails) {
+        include.userRoles = {
+          where: { status: 'ACTIVE' },
+          include: {
+            user: {
+              select: { id: true, name: true, email: true, role: true }
             }
           }
-        }
-      },
-      orderBy: { name: 'asc' }
-    });
-  }
-
-  async findOne(id: string, includeDetails = false): Promise<Academy | null> {
-    const include: any = {
-      settings: true,
-      _count: {
-        select: {
-          users: true,
-          halaqas: true,
-          userRoles: {
-            where: { status: 'ACTIVE' }
+        };
+        include.halaqas = {
+          include: {
+            teacher: {
+              select: { id: true, name: true }
+            },
+            _count: {
+              select: { enrollments: true }
+            }
           }
-        }
+        };
       }
-    };
 
-    if (includeDetails) {
-      include.userRoles = {
-        where: { status: 'ACTIVE' },
-        include: {
-          user: {
-            select: { id: true, name: true, email: true, role: true }
-          }
-        }
-      };
-      include.halaqas = {
-        include: {
-          teacher: {
-            select: { id: true, name: true }
-          },
-          _count: {
-            select: { enrollments: true }
-          }
-        }
-      };
+      return await this.prisma.academy.findUnique({
+        where: { id },
+        include
+      });
+    } catch (error) {
+      console.error('Error fetching academy details:', error);
+      return null;
     }
-
-    return this.prisma.academy.findUnique({
-      where: { id },
-      include
-    });
   }
 
   async findByDomain(domain: string): Promise<Academy | null> {

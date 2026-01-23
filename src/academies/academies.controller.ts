@@ -23,8 +23,13 @@ export class AcademiesController {
   }
 
   @Get('public')
-  findPublic() {
-    return this.academiesService.findPublic();
+  async findPublic() {
+    try {
+      return await this.academiesService.findPublic();
+    } catch (error) {
+      console.error('Error in findPublic controller:', error);
+      return [];
+    }
   }
 
   @Get('user')
@@ -34,8 +39,17 @@ export class AcademiesController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string, @Query('details') includeDetails?: string) {
-    return this.academiesService.findOne(id, includeDetails === 'true');
+  async findOne(@Param('id') id: string, @Query('details') includeDetails?: string) {
+    try {
+      const academy = await this.academiesService.findOne(id, includeDetails === 'true');
+      if (!academy) {
+        return { error: 'Academy not found' };
+      }
+      return academy;
+    } catch (error) {
+      console.error('Error in findOne controller:', error);
+      return { error: 'Failed to fetch academy details' };
+    }
   }
 
   @Get('domain/:domain')

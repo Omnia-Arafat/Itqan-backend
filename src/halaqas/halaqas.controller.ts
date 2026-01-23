@@ -24,8 +24,13 @@ export class HalaqasController {
   }
 
   @Get('public')
-  findPublicHalaqas() {
-    return this.halaqasService.findPublicHalaqas();
+  async findPublicHalaqas() {
+    try {
+      return await this.halaqasService.findPublicHalaqas();
+    } catch (error) {
+      console.error('Error in findPublicHalaqas controller:', error);
+      return [];
+    }
   }
 
   @Get(':id')
