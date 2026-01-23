@@ -23,6 +23,11 @@ export class HalaqasController {
     return this.halaqasService.findAll(search, teacherId, academyId);
   }
 
+  @Get('public')
+  findPublicHalaqas() {
+    return this.halaqasService.findPublicHalaqas();
+  }
+
   @Get(':id')
   findOne(@Param('id') id: string) {
     return this.halaqasService.findOne(id);

@@ -20,4 +20,6 @@ export class CreateHalaqaDto {
   @IsString()
   @IsNotEmpty()
   academyId: string;
+
+
 }

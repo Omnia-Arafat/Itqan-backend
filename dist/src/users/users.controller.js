@@ -37,6 +37,9 @@ let UsersController = class UsersController {
     assignToHalaqa(id, halaqaId) {
         return this.usersService.assignToHalaqa(id, halaqaId);
     }
+    addProgress(id, data) {
+        return this.usersService.addProgress(id, data);
+    }
 };
 exports.UsersController = UsersController;
 __decorate([
@@ -81,6 +84,15 @@ __decorate([
     __metadata("design:paramtypes", [String, String]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "assignToHalaqa", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)(':id/progress'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "addProgress", null);
 exports.UsersController = UsersController = __decorate([
     (0, common_1.Controller)('users'),
     __metadata("design:paramtypes", [users_service_1.UsersService])

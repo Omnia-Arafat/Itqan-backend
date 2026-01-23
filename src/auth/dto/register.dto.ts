@@ -22,4 +22,8 @@ export class RegisterDto {
   @IsString()
   @IsOptional()
   academyId?: string;
+
+  @IsString()
+  @IsOptional()
+  invitationCode?: string;
 }

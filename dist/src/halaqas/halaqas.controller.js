@@ -29,6 +29,9 @@ let HalaqasController = class HalaqasController {
     findAll(search, teacherId, academyId) {
         return this.halaqasService.findAll(search, teacherId, academyId);
     }
+    findPublicHalaqas() {
+        return this.halaqasService.findPublicHalaqas();
+    }
     findOne(id) {
         return this.halaqasService.findOne(id);
     }
@@ -57,6 +60,12 @@ __decorate([
     __metadata("design:paramtypes", [String, String, String]),
     __metadata("design:returntype", void 0)
 ], HalaqasController.prototype, "findAll", null);
+__decorate([
+    (0, common_1.Get)('public'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], HalaqasController.prototype, "findPublicHalaqas", null);
 __decorate([
     (0, common_1.Get)(':id'),
     __param(0, (0, common_1.Param)('id')),

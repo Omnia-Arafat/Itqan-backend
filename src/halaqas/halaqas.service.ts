@@ -54,33 +54,81 @@ export class HalaqasService {
 
     return this.prisma.halaqa.findMany({
       where,
-      include: { teacher: true, academy: true },
+      include: { 
+        teacher: true, 
+        academy: true,
+        enrollments: true,
+        sessions: {
+          orderBy: { createdAt: 'desc' }
+        }
+      },
     });
   }
 
   async findOne(id: string): Promise<Halaqa | null> {
     return this.prisma.halaqa.findUnique({
       where: { id },
-      include: { teacher: true, academy: true, sessions: true, enrollments: true },
+      include: {
+        teacher: {
+          select: { id: true, name: true, email: true }
+        },
+        academy: {
+          select: { id: true, name: true }
+        },
+        enrollments: {
+          include: {
+            user: {
+              select: { id: true, name: true, email: true }
+            }
+          }
+        },
+        sessions: {
+          orderBy: { createdAt: 'desc' },
+          include: {
+            attendances: true
+          }
+        }
+      }
     });
   }
 
   async update(id: string, updateHalaqaDto: UpdateHalaqaDto): Promise<Halaqa> {
-    const data: any = {};
-
-    if (updateHalaqaDto.title !== undefined) data.title = updateHalaqaDto.title;
-    if (updateHalaqaDto.description !== undefined) data.description = updateHalaqaDto.description;
-    if (updateHalaqaDto.type !== undefined) data.type = updateHalaqaDto.type;
-
     return this.prisma.halaqa.update({
       where: { id },
-      data,
+      data: updateHalaqaDto,
+      include: {
+        teacher: true,
+        academy: true
+      }
     });
   }
 
   async remove(id: string): Promise<Halaqa> {
     return this.prisma.halaqa.delete({
-      where: { id },
+      where: { id }
+    });
+  }
+
+  async findPublicHalaqas(): Promise<Halaqa[]> {
+    return this.prisma.halaqa.findMany({
+      where: {
+        type: 'GENERAL'
+      },
+      include: {
+        teacher: {
+          select: { id: true, name: true }
+        },
+        academy: {
+          select: { id: true, name: true }
+        },
+        enrollments: true,
+        sessions: {
+          where: {
+            status: 'LIVE'
+          },
+          orderBy: { createdAt: 'desc' }
+        }
+      }
     });
   }
 }

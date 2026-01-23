@@ -19,4 +19,5 @@ export declare class HalaqasService {
     findOne(id: string): Promise<Halaqa | null>;
     update(id: string, updateHalaqaDto: UpdateHalaqaDto): Promise<Halaqa>;
     remove(id: string): Promise<Halaqa>;
+    findPublicHalaqas(): Promise<Halaqa[]>;
 }

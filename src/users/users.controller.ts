@@ -36,4 +36,10 @@ export class UsersController {
   assignToHalaqa(@Param('id') id: string, @Body('halaqaId') halaqaId: string) {
     return this.usersService.assignToHalaqa(id, halaqaId);
   }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Post(':id/progress')
+  addProgress(@Param('id') id: string, @Body() data: Prisma.ProgressCreateWithoutUserInput) {
+    return this.usersService.addProgress(id, data);
+  }
 }

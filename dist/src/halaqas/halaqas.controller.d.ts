@@ -24,6 +24,16 @@ export declare class HalaqasController {
         createdAt: Date;
         updatedAt: Date;
     }[]>;
+    findPublicHalaqas(): Promise<{
+        id: string;
+        title: string;
+        description: string | null;
+        type: string;
+        teacherId: string;
+        academyId: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
     findOne(id: string): Promise<{
         id: string;
         title: string;

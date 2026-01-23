@@ -34,17 +34,125 @@ model User {
   // Teacher relations
   teachingHalaqas      Halaqa[]
   receivedJoinRequests JoinRequest[] @relation("TeacherRequests")
+
+  // Multi-academy relations
+  academyRoles UserAcademyRole[]
+  sentInvitations UserAcademyRole[] @relation("UserInvitations")
+  academyInvitations AcademyInvitation[]
+  reviewedApplications AcademyApplication[]
 }
 
 model Academy {
   id        String   @id @default(uuid())
   name      String
   domain    String?  @unique
+  status    String   @default("ACTIVE") // ACTIVE, SUSPENDED, INACTIVE
+  visibility String  @default("PUBLIC") // PUBLIC, PRIVATE
+  logoUrl   String?  @map("logo_url")
+  bannerUrl String?  @map("banner_url")
+  websiteUrl String? @map("website_url")
+  contactEmail String? @map("contact_email")
+  contactPhone String? @map("contact_phone")
+  address   String?
+  description String?
+  specializations String? // JSON string for SQLite compatibility
+  establishedYear Int? @map("established_year")
+  subscriptionPlan String @default("FREE") @map("subscription_plan")
+  subscriptionExpiresAt DateTime? @map("subscription_expires_at")
+  createdBy String? @map("created_by")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   users   User[]
   halaqas Halaqa[]
+  settings AcademySettings?
+  applications AcademyApplication[]
+  invitations AcademyInvitation[]
+  userRoles UserAcademyRole[]
+
+  @@map("academies")
+}
+
+model AcademyApplication {
+  id            String   @id @default(uuid())
+  academyName   String   @map("academy_name")
+  description   String?
+  contactEmail  String   @map("contact_email")
+  contactPhone  String?  @map("contact_phone")
+  websiteUrl    String?  @map("website_url")
+  adminName     String   @map("admin_name")
+  adminEmail    String   @map("admin_email")
+  status        String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  rejectionReason String? @map("rejection_reason")
+  submittedAt   DateTime @default(now()) @map("submitted_at")
+  reviewedAt    DateTime? @map("reviewed_at")
+  reviewedBy    String?  @map("reviewed_by")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  academy       Academy? @relation(fields: [academyId], references: [id])
+  academyId     String?  @map("academy_id")
+  reviewer      User?    @relation(fields: [reviewedBy], references: [id])
+
+  @@map("academy_applications")
+}
+
+model AcademySettings {
+  id                      String   @id @default(uuid())
+  academyId               String   @unique @map("academy_id")
+  enrollmentPolicy        String   @default("OPEN") @map("enrollment_policy") // OPEN, APPROVAL_REQUIRED, INVITATION_ONLY
+  maxStudents             Int?     @map("max_students")
+  maxTeachers             Int?     @map("max_teachers")
+  allowPublicHalaqas      Boolean  @default(true) @map("allow_public_halaqas")
+  requireApprovalForHalaqas Boolean @default(false) @map("require_approval_for_halaqas")
+  customRegistrationFields String? @map("custom_registration_fields") // JSON string for SQLite
+  brandingConfig          String? @map("branding_config") // JSON string for SQLite
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  academy Academy @relation(fields: [academyId], references: [id], onDelete: Cascade)
+
+  @@map("academy_settings")
+}
+
+model UserAcademyRole {
+  id           String    @id @default(uuid())
+  userId       String    @map("user_id")
+  academyId    String    @map("academy_id")
+  role         String    // STUDENT, TEACHER, ADMIN
+  status       String    @default("ACTIVE") // ACTIVE, SUSPENDED, LEFT
+  joinedAt     DateTime  @default(now()) @map("joined_at")
+  leftAt       DateTime? @map("left_at")
+  invitedBy    String?   @map("invited_by")
+  invitationCode String? @map("invitation_code")
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  academy   Academy  @relation(fields: [academyId], references: [id], onDelete: Cascade)
+  inviter   User?    @relation("UserInvitations", fields: [invitedBy], references: [id])
+
+  @@unique([userId, academyId, role])
+  @@map("user_academy_roles")
+}
+
+model AcademyInvitation {
+  id             String    @id @default(uuid())
+  academyId      String    @map("academy_id")
+  invitedBy      String    @map("invited_by")
+  email          String
+  role           String
+  invitationCode String    @unique @map("invitation_code")
+  status         String    @default("PENDING") // PENDING, ACCEPTED, EXPIRED
+  expiresAt      DateTime  @map("expires_at")
+  acceptedAt     DateTime? @map("accepted_at")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  academy Academy @relation(fields: [academyId], references: [id], onDelete: Cascade)
+  inviter User    @relation(fields: [invitedBy], references: [id])
+
+  @@map("academy_invitations")
 }
 
 model Halaqa {

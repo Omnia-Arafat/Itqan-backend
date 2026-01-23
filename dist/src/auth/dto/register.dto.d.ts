@@ -4,4 +4,5 @@ export declare class RegisterDto {
     name: string;
     role?: string;
     academyId?: string;
+    invitationCode?: string;
 }

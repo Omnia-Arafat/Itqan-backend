@@ -19,7 +19,8 @@ export class UsersService {
       include: {
         academy: true,
         enrollments: { include: { halaqa: true } },
-        teachingHalaqas: true
+        teachingHalaqas: true,
+        progress: { orderBy: { createdAt: 'desc' } }
       }
     });
   }
@@ -70,6 +71,16 @@ export class UsersService {
       data: {
         userId: studentId,
         halaqaId: halaqaId
+      }
+    });
+  }
+
+  // Add progress record for user
+  async addProgress(userId: string, data: Prisma.ProgressCreateWithoutUserInput) {
+    return this.prisma.progress.create({
+      data: {
+        ...data,
+        userId
       }
     });
   }

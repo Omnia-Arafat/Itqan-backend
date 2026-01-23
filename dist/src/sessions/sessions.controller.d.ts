@@ -50,6 +50,30 @@ export declare class SessionsController {
         status: string;
         createdAt: Date;
     }[]>;
+    startLiveSession(halaqaId: string): Promise<{
+        id: string;
+        halaqaId: string;
+        date: Date;
+        status: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    endLiveSession(id: string): Promise<{
+        id: string;
+        halaqaId: string;
+        date: Date;
+        status: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
+    findByHalaqa(halaqaId: string): Promise<{
+        id: string;
+        halaqaId: string;
+        date: Date;
+        status: string;
+        createdAt: Date;
+        updatedAt: Date;
+    }[]>;
     markAttendance(id: string, body: {
         userId: string;
         status: string;

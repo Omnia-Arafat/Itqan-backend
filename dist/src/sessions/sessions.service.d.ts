@@ -22,4 +22,7 @@ export declare class SessionsService {
         status: string;
         createdAt: Date;
     }>;
+    startLiveSession(halaqaId: string): Promise<Session>;
+    endLiveSession(sessionId: string): Promise<Session>;
+    findByHalaqa(halaqaId: string): Promise<Session[]>;
 }

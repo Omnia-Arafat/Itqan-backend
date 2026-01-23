@@ -62,7 +62,8 @@ let UsersService = class UsersService {
             include: {
                 academy: true,
                 enrollments: { include: { halaqa: true } },
-                teachingHalaqas: true
+                teachingHalaqas: true,
+                progress: { orderBy: { createdAt: 'desc' } }
             }
         });
     }
@@ -106,6 +107,14 @@ let UsersService = class UsersService {
             data: {
                 userId: studentId,
                 halaqaId: halaqaId
+            }
+        });
+    }
+    async addProgress(userId, data) {
+        return this.prisma.progress.create({
+            data: {
+                ...data,
+                userId
             }
         });
     }

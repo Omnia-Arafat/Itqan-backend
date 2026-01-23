@@ -46,13 +46,16 @@ exports.AuthService = void 0;
 const common_1 = require("@nestjs/common");
 const users_service_1 = require("../users/users.service");
 const jwt_1 = require("@nestjs/jwt");
+const prisma_service_1 = require("../prisma.service");
 const bcrypt = __importStar(require("bcrypt"));
 let AuthService = class AuthService {
     usersService;
     jwtService;
-    constructor(usersService, jwtService) {
+    prisma;
+    constructor(usersService, jwtService, prisma) {
         this.usersService = usersService;
         this.jwtService = jwtService;
+        this.prisma = prisma;
     }
     async validateUser(email, pass) {
         const user = await this.usersService.findOne(email);
@@ -74,8 +77,100 @@ let AuthService = class AuthService {
             }
         };
     }
-    async register(user) {
-        const newUser = await this.usersService.create(user);
+    async register(userData) {
+        const { academyId, invitationCode, ...userCreateData } = userData;
+        const existingUser = await this.usersService.findOne(userData.email);
+        if (existingUser) {
+            throw new common_1.BadRequestException('User with this email already exists');
+        }
+        let invitation = null;
+        if (invitationCode) {
+            invitation = await this.prisma.academyInvitation.findUnique({
+                where: { invitationCode },
+                include: { academy: true }
+            });
+            if (!invitation) {
+                throw new common_1.BadRequestException('Invalid invitation code');
+            }
+            if (invitation.status !== 'PENDING') {
+                throw new common_1.BadRequestException('Invitation has already been used or expired');
+            }
+            if (invitation.expiresAt < new Date()) {
+                throw new common_1.BadRequestException('Invitation has expired');
+            }
+            if (invitation.email !== userData.email) {
+                throw new common_1.BadRequestException('Invitation email does not match registration email');
+            }
+            userCreateData.role = invitation.role;
+        }
+        const newUser = await this.usersService.create({
+            ...userCreateData,
+            academyId: invitation?.academyId || academyId || null
+        });
+        const targetAcademyId = invitation?.academyId || academyId;
+        if (targetAcademyId) {
+            const academy = await this.prisma.academy.findUnique({
+                where: { id: targetAcademyId },
+                include: { settings: true }
+            });
+            if (!academy) {
+                throw new common_1.BadRequestException('Academy not found');
+            }
+            if (academy.status !== 'ACTIVE') {
+                throw new common_1.BadRequestException('Academy is not active');
+            }
+            const settings = academy.settings;
+            let roleStatus = 'ACTIVE';
+            if (!invitation && settings?.enrollmentPolicy === 'INVITATION_ONLY') {
+                throw new common_1.BadRequestException('This academy requires an invitation to join');
+            }
+            if (!invitation && settings?.enrollmentPolicy === 'APPROVAL_REQUIRED') {
+                roleStatus = 'PENDING';
+            }
+            if (userCreateData.role === 'STUDENT' && settings?.maxStudents) {
+                const studentCount = await this.prisma.userAcademyRole.count({
+                    where: {
+                        academyId: targetAcademyId,
+                        role: 'STUDENT',
+                        status: 'ACTIVE'
+                    }
+                });
+                if (studentCount >= settings.maxStudents) {
+                    throw new common_1.BadRequestException('Academy has reached maximum student capacity');
+                }
+            }
+            if (userCreateData.role === 'TEACHER' && settings?.maxTeachers) {
+                const teacherCount = await this.prisma.userAcademyRole.count({
+                    where: {
+                        academyId: targetAcademyId,
+                        role: 'TEACHER',
+                        status: 'ACTIVE'
+                    }
+                });
+                if (teacherCount >= settings.maxTeachers) {
+                    throw new common_1.BadRequestException('Academy has reached maximum teacher capacity');
+                }
+            }
+            await this.prisma.userAcademyRole.create({
+                data: {
+                    userId: newUser.id,
+                    academyId: targetAcademyId,
+                    role: userCreateData.role,
+                    status: roleStatus,
+                    invitedBy: invitation?.invitedBy,
+                    invitationCode: invitation?.invitationCode
+                }
+            });
+            if (invitation) {
+                await this.prisma.academyInvitation.update({
+                    where: { id: invitation.id },
+                    data: {
+                        status: 'ACCEPTED',
+                        acceptedAt: new Date()
+                    }
+                });
+            }
+        }
         return this.login(newUser);
     }
 };
@@ -83,6 +178,7 @@ exports.AuthService = AuthService;
 exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
     __metadata("design:paramtypes", [users_service_1.UsersService,
-        jwt_1.JwtService])
+        jwt_1.JwtService,
+        prisma_service_1.PrismaService])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

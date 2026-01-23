@@ -50,4 +50,15 @@ export declare class UsersController {
         status: string;
         createdAt: Date;
     }>;
+    addProgress(id: string, data: Prisma.ProgressCreateWithoutUserInput): Promise<{
+        id: string;
+        userId: string;
+        juz: number;
+        page: number;
+        surah: string;
+        status: string;
+        notes: string | null;
+        createdAt: Date;
+        updatedAt: Date;
+    }>;
 }

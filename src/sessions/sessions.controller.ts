@@ -41,10 +41,27 @@ export class SessionsController {
   }
 
   @UseGuards(AuthGuard('jwt'))
+  @Post('start-live/:halaqaId')
+  startLiveSession(@Param('halaqaId') halaqaId: string) {
+    return this.sessionsService.startLiveSession(halaqaId);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
+  @Post('end-live/:id')
+  endLiveSession(@Param('id') id: string) {
+    return this.sessionsService.endLiveSession(id);
+  }
+
+  @Get('halaqa/:halaqaId')
+  findByHalaqa(@Param('halaqaId') halaqaId: string) {
+    return this.sessionsService.findByHalaqa(halaqaId);
+  }
+
+  @UseGuards(AuthGuard('jwt'))
   @Post(':id/attendance')
   markAttendance(
     @Param('id') id: string,
-    @Body() body: { userId: string; status: string },
+    @Body() body: { userId: string; status: string }
   ) {
     return this.sessionsService.markAttendance(id, body.userId, body.status);
   }

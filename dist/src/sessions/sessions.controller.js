@@ -40,6 +40,15 @@ let SessionsController = class SessionsController {
     getAttendance(id) {
         return this.sessionsService.getAttendance(id);
     }
+    startLiveSession(halaqaId) {
+        return this.sessionsService.startLiveSession(halaqaId);
+    }
+    endLiveSession(id) {
+        return this.sessionsService.endLiveSession(id);
+    }
+    findByHalaqa(halaqaId) {
+        return this.sessionsService.findByHalaqa(halaqaId);
+    }
     markAttendance(id, body) {
         return this.sessionsService.markAttendance(id, body.userId, body.status);
     }
@@ -90,6 +99,29 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], SessionsController.prototype, "getAttendance", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)('start-live/:halaqaId'),
+    __param(0, (0, common_1.Param)('halaqaId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], SessionsController.prototype, "startLiveSession", null);
+__decorate([
+    (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
+    (0, common_1.Post)('end-live/:id'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], SessionsController.prototype, "endLiveSession", null);
+__decorate([
+    (0, common_1.Get)('halaqa/:halaqaId'),
+    __param(0, (0, common_1.Param)('halaqaId')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], SessionsController.prototype, "findByHalaqa", null);
 __decorate([
     (0, common_1.UseGuards)((0, passport_1.AuthGuard)('jwt')),
     (0, common_1.Post)(':id/attendance'),

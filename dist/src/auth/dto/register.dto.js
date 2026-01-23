@@ -17,6 +17,7 @@ class RegisterDto {
     name;
     role;
     academyId;
+    invitationCode;
 }
 exports.RegisterDto = RegisterDto;
 __decorate([
@@ -46,4 +47,9 @@ __decorate([
     (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], RegisterDto.prototype, "academyId", void 0);
+__decorate([
+    (0, class_validator_1.IsString)(),
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], RegisterDto.prototype, "invitationCode", void 0);
 //# sourceMappingURL=register.dto.js.map

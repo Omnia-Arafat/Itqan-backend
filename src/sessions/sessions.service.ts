@@ -70,4 +70,55 @@ export class SessionsService {
       },
     });
   }
+
+  async startLiveSession(halaqaId: string): Promise<Session> {
+    // End any existing live sessions for this halaqa
+    await this.prisma.session.updateMany({
+      where: {
+        halaqaId,
+        status: 'LIVE'
+      },
+      data: {
+        status: 'COMPLETED'
+      }
+    });
+
+    // Create new live session
+    return this.prisma.session.create({
+      data: {
+        halaqaId,
+        date: new Date(),
+        status: 'LIVE'
+      },
+      include: {
+        halaqa: {
+          include: {
+            teacher: true,
+            academy: true
+          }
+        }
+      }
+    });
+  }
+
+  async endLiveSession(sessionId: string): Promise<Session> {
+    return this.prisma.session.update({
+      where: { id: sessionId },
+      data: { status: 'COMPLETED' },
+      include: {
+        halaqa: true
+      }
+    });
+  }
+
+  async findByHalaqa(halaqaId: string): Promise<Session[]> {
+    return this.prisma.session.findMany({
+      where: { halaqaId },
+      include: {
+        halaqa: true,
+        attendances: true
+      },
+      orderBy: { createdAt: 'desc' }
+    });
+  }
 }

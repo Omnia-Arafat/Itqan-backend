@@ -10,9 +10,25 @@ import { ProgressModule } from './progress/progress.module';
 import { EnrollmentsModule } from './enrollments/enrollments.module';
 import { QuranModule } from './quran/quran.module';
 import { JoinRequestsModule } from './join-requests/join-requests.module';
+import { AcademyApplicationsModule } from './academy-applications/academy-applications.module';
+import { AcademyInvitationsModule } from './academy-invitations/academy-invitations.module';
+import { AcademySettingsModule } from './academy-settings/academy-settings.module';
 
 @Module({
-  imports: [AuthModule, UsersModule, AcademiesModule, HalaqasModule, SessionsModule, ProgressModule, EnrollmentsModule, QuranModule, JoinRequestsModule],
+  imports: [
+    AuthModule, 
+    UsersModule, 
+    AcademiesModule, 
+    HalaqasModule, 
+    SessionsModule, 
+    ProgressModule, 
+    EnrollmentsModule, 
+    QuranModule, 
+    JoinRequestsModule,
+    AcademyApplicationsModule,
+    AcademyInvitationsModule,
+    AcademySettingsModule
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
